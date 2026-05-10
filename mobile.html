@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silicon Trendz - Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  a, a:link, a:visited, a:hover, a:active { text-decoration: none; color: inherit; }
+  :root {
+    --green: #1A7A3A; --green-dark: #0D2B1A; --green-neon: #39FF6A; --green-neon2: #00E84B;
+    --green-pale: #F0FAF3; --white: #FFFFFF;
+    --text-dark: #0D1A0F; --text-muted: #6B7280; --text-light: #9CA3AF;
+    --border: #D1FAE5; --shadow: 0 2px 10px rgba(13,80,30,0.09);
+    --font-display: 'Barlow Condensed', sans-serif; --font-body: 'Barlow', sans-serif;
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--text-dark); font-size: 15px; line-height: 1.6; overflow-x: hidden; padding-bottom: 72px; }
+  img { display: block; width: 100%; object-fit: cover; }
+  .announce-bar { background: var(--green-neon); color: var(--green-dark); text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; padding: 8px 16px; text-transform: uppercase; }
+  .header { background: var(--green-dark); position: sticky; top: 0; z-index: 200; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 60px; }
+  .logo-name { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: white; text-transform: uppercase; }
+  .logo-tagline { font-size: 8px; font-weight: 700; letter-spacing: 0.14em; color: var(--green-neon); text-transform: uppercase; opacity: 0.8; }
+  .hamburger { background: none; border: none; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: white; border-radius: 2px; transition: all 0.25s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-drawer { position: fixed; top: 60px; left: 0; right: 0; background: var(--green-dark); z-index: 199; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; border-top: 1px solid rgba(57,255,106,0.15); }
+  .nav-drawer.open { max-height: 400px; padding: 8px 0 16px; }
+  .nav-drawer a { display: block; padding: 13px 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-drawer a.active { color: var(--green-neon); }
+  .nav-drawer .drawer-cta { margin: 12px 16px 0; display: block; background: var(--green-neon); color: var(--green-dark); font-family: var(--font-display); font-size: 15px; font-weight: 900; text-align: center; padding: 14px; border-radius: 3px; text-transform: uppercase; }
+  .secondary-nav { background: white; border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .secondary-nav::-webkit-scrollbar { display: none; }
+  .secondary-nav-inner { display: flex; align-items: center; height: 40px; padding: 0 8px; width: max-content; }
+  .secondary-nav a { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding: 0 12px; height: 40px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .secondary-nav a.active { color: var(--green); border-bottom-color: var(--green-neon); }
+  .hero { background: var(--green-dark); }
+  .hero-img { height: 200px; position: relative; }
+  .hero-img img { height: 100%; filter: brightness(0.55); }
+  .hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, var(--green-dark) 100%); }
+  .hero-content { padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 8px; }
+  .hero-eyebrow-line { width: 20px; height: 2px; background: var(--green-neon); }
+  .hero-eyebrow-text { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-neon); }
+  .hero-headline { font-family: var(--font-display); font-size: 42px; font-weight: 900; color: white; line-height: 1.0; text-transform: uppercase; }
+  .hero-headline em { color: var(--green-neon); font-style: normal; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.6; }
+  .btn-cta-hero { background: var(--green-neon); color: var(--green-dark); font-family: var(--font-display); font-size: 15px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; padding: 14px 24px; border-radius: 3px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+  .section { padding: 32px 16px; }
+  .section-alt { background: var(--green-pale); }
+  .section-label { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+  .section-title { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: var(--text-dark); text-transform: uppercase; margin-bottom: 20px; }
+  .card-tag { font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 5px; display: inline-flex; align-items: center; gap: 4px; }
+  .card-tag::before { content: ''; width: 8px; height: 2px; background: var(--green-neon); border-radius: 1px; }
+  .card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .card-meta { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+  .pick-large { background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); display: block; margin-bottom: 12px; }
+  .pick-large img { height: 180px; }
+  .pick-large-body { padding: 16px; }
+  .pick-large-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--text-dark); line-height: 1.15; text-transform: uppercase; margin: 6px 0 8px; }
+  .read-more { font-size: 11px; font-weight: 800; color: var(--green); letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; }
+  .pick-small-stack { display: flex; flex-direction: column; gap: 10px; }
+  .pick-small { background: white; border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 88px 1fr; box-shadow: var(--shadow); }
+  .pick-small img { height: 100%; min-height: 80px; }
+  .pick-small-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .pick-small-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-dark); line-height: 1.2; text-transform: uppercase; }
+  .card-grid { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); display: flex; }
+  .card img { width: 110px; min-width: 110px; height: auto; min-height: 110px; flex-shrink: 0; }
+  .card-body { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+  .card-title-lg { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--text-dark); line-height: 1.15; text-transform: uppercase; }
+  .btn-card { display: inline-flex; align-items: center; gap: 5px; background: var(--green-neon); color: var(--green-dark); font-family: var(--font-display); font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 8px 14px; border-radius: 3px; width: fit-content; margin-top: 8px; }
+  .topics-strip { background: white; border-top: 1px dashed #C8E6C9; border-bottom: 1px dashed #C8E6C9; padding: 20px 16px; }
+  .topics-header-label { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .topics-header-title { font-family: var(--font-display); font-size: 20px; font-weight: 900; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; }
+  .topics-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { border: 1.5px solid var(--green); color: var(--green); background: white; padding: 7px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; }
+  .pill::after { content: 'to'; font-style: normal; }
+  .articles-grid { display: flex; flex-direction: column; gap: 14px; }
+  .article-card { border-radius: 8px; overflow: hidden; background: white; box-shadow: var(--shadow); display: grid; grid-template-columns: 100px 1fr; }
+  .article-card img { height: 100%; min-height: 90px; }
+  .article-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .article-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-dark); line-height: 1.2; text-transform: uppercase; }
+  .article-meta { font-size: 11px; color: var(--text-light); font-style: italic; }
+  .newsletter { background: var(--green-dark); padding: 36px 16px; position: relative; overflow: hidden; }
+  .newsletter::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(57,255,106,0.14) 0%, transparent 70%); pointer-events: none; }
+  .newsletter-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-neon); margin-bottom: 8px; }
+  .newsletter-title { font-family: var(--font-display); font-size: 30px; font-weight: 900; color: white; text-transform: uppercase; line-height: 1.05; margin-bottom: 8px; }
+  .newsletter-sub { font-size: 13px; color: rgba(255,255,255,0.42); margin-bottom: 20px; }
+  .newsletter-input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(57,255,106,0.25); color: white; padding: 0 16px; font-size: 15px; height: 50px; border-radius: 3px; outline: none; margin-bottom: 10px; display: block; }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.28); }
+  .newsletter-btn { width: 100%; background: var(--green-neon); color: var(--green-dark); border: none; font-family: var(--font-display); font-size: 15px; font-weight: 900; text-transform: uppercase; height: 50px; border-radius: 3px; cursor: pointer; display: block; }
+  .newsletter-note { font-size: 11px; color: rgba(255,255,255,0.22); margin-top: 10px; text-align: center; }
+  footer { background: var(--green-dark); border-top: 1px solid rgba(57,255,106,0.08); padding: 32px 16px 0; }
+  .footer-logo { font-family: var(--font-display); font-size: 24px; font-weight: 900; color: white; text-transform: uppercase; margin-bottom: 6px; }
+  .footer-desc { font-size: 12px; color: rgba(255,255,255,0.32); line-height: 1.6; margin-bottom: 24px; }
+  .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .footer-col-title { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+  .footer-col a { display: block; font-size: 12px; color: rgba(255,255,255,0.58); margin-bottom: 8px; }
+  .footer-bottom { padding: 16px 0; text-align: center; font-size: 11px; color: rgba(255,255,255,0.18); }
+  .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: var(--green-dark); padding: 10px 16px 12px; border-top: 1px solid rgba(57,255,106,0.2); display: flex; gap: 10px; align-items: center; }
+  .sticky-cta-text { font-size: 12px; color: rgba(255,255,255,0.6); flex: 1; line-height: 1.3; }
+  .sticky-cta-text strong { color: white; font-weight: 700; display: block; }
+  .sticky-cta-btn { background: var(--green-neon); color: var(--green-dark); font-family: var(--font-display); font-size: 13px; font-weight: 900; text-transform: uppercase; padding: 12px 18px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (min-width: 640px) {
+    body { padding-bottom: 0; }
+    .sticky-cta { display: none; }
+    .hamburger { display: none; }
+    .header-inner { padding: 0 24px; height: 68px; }
+    .logo-name { font-size: 30px; }
+    .desktop-nav { display: flex !important; align-items: center; gap: 28px; }
+    .desktop-nav a { color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .desktop-nav a.active, .desktop-nav a:hover { color: var(--green-neon); }
+    .desktop-cta { display: inline-flex !important; background: var(--green-neon); color: var(--green-dark); font-family: var(--font-display); font-size: 13px; font-weight: 900; text-transform: uppercase; padding: 9px 20px; border-radius: 3px; }
+    .hero { display: grid; grid-template-columns: 55% 45%; min-height: 460px; }
+    .hero-img { display: none; }
+    .hero-content { padding: 56px 48px; justify-content: center; }
+    .hero-headline { font-size: 56px; }
+    .btn-cta-hero { width: fit-content; padding: 14px 28px; }
+    .hero-right-desktop { display: block !important; position: relative; overflow: hidden; }
+    .hero-right-desktop img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+    .hero-right-desktop-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--green-dark) 0%, transparent 45%); }
+    .section { padding: 56px 24px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { flex-direction: column; }
+    .card img { width: 100%; height: 180px; min-height: unset; }
+    .articles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .article-card { display: block; }
+    .article-card img { height: 180px; }
+    .newsletter-input { display: inline-block; width: auto; flex: 1; border-radius: 3px 0 0 3px; border-right: none; margin-bottom: 0; }
+    .newsletter-btn { display: inline-block; width: auto; border-radius: 0 3px 3px 0; padding: 0 24px; }
+    .nl-form-row { display: flex; }
+    .footer-cols { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+    .articles-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="announce-bar">New: Best AI Tools of 2026 — Top 20 picks reviewed</div>
+<header class="header">
+  <div class="header-inner">
+    <a href="#"><div class="logo-name">Silicon Trendz</div><div class="logo-tagline">Better Business Tools</div></a>
+    <nav class="desktop-nav" style="display:none;"><a href="#" class="active">Home</a><a href="#">AI</a><a href="#">CRM</a><a href="#">Tools</a><a href="#">Reviews</a></nav>
+    <a href="#" class="desktop-cta" style="display:none;">Explore Tools</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="nav-drawer" id="navDrawer">
+  <a href="#" class="active">Home</a><a href="#">AI Tools</a><a href="#">CRM</a><a href="#">Tools</a><a href="#">Reviews</a><a href="#">Comparisons</a><a href="#">Guides</a>
+  <a href="#" class="drawer-cta">Explore Best Tools</a>
+</div>
+<nav class="secondary-nav"><div class="secondary-nav-inner"><a href="#" class="active">Reviews</a><a href="#">Comparisons</a><a href="#">Guides</a><a href="#">Best Picks</a><a href="#">Trending</a><a href="#">News</a><a href="#">Deals</a></div></nav>
+<section class="hero">
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop" alt="Tech"><div class="hero-img-overlay"></div></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-line"></span><span class="hero-eyebrow-text">Editor's Pick</span></div>
+    <h1 class="hero-headline">Find the Best Business Tools,<br><em>Reviewed</em> by Experts</h1>
+    <p class="hero-sub">Independent reviews and clear comparisons so you can choose software with confidence.</p>
+    <a href="#" class="btn-cta-hero">Explore Best Tools</a>
+  </div>
+  <div class="hero-right-desktop" style="display:none;"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop" alt="Tech"><div class="hero-right-desktop-overlay"></div></div>
+</section>
+<section class="section section-alt">
+  <div class="section-label fade-up">Featured</div>
+  <div class="section-title fade-up">Editor's Picks</div>
+  <div class="fade-up">
+    <a href="#" class="pick-large"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop" alt="CRM"><div class="pick-large-body"><div class="card-tag">CRM</div><div class="pick-large-title">Best CRM Software of 2026: Top Platforms for Sales Teams</div><p class="card-desc">We tested 18 CRM platforms over 3 months. Here's what actually works for growing sales teams.</p><span class="read-more">Read Full Review</span></div></a>
+    <div class="pick-small-stack">
+      <a href="#" class="pick-small"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=300&auto=format&fit=crop" alt="AI"><div class="pick-small-body"><div class="card-tag">AI</div><div class="pick-small-title">Best AI Writing Tools for Business in 2026</div><div class="card-meta">May 8, 2026</div></div></a>
+      <a href="#" class="pick-small"><img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=300&auto=format&fit=crop" alt="Auto"><div class="pick-small-body"><div class="card-tag">Automation</div><div class="pick-small-title">Top 10 Workflow Automation Tools That Save Hours Weekly</div><div class="card-meta">May 6, 2026</div></div></a>
+      <a href="#" class="pick-small"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&auto=format&fit=crop" alt="Ana"><div class="pick-small-body"><div class="card-tag">Analytics</div><div class="pick-small-title">Best Business Analytics Platforms: Reviewed and Ranked</div><div class="card-meta">May 4, 2026</div></div></a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-label fade-up">Top Picks</div>
+  <div class="section-title fade-up">Best Tools</div>
+  <div class="card-grid fade-up">
+    <div class="card"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400&auto=format&fit=crop" alt="CRM"><div class="card-body"><div class="card-tag">CRM</div><div class="card-title-lg">Best CRM Software for Small Business</div><p class="card-desc">Salesforce, HubSpot, Pipedrive compared.</p><a href="#" class="btn-card">View Tools</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1676299082024-73a4b0bef7c4?w=400&auto=format&fit=crop" alt="AI"><div class="card-body"><div class="card-tag">AI</div><div class="card-title-lg">Best AI Tools for Writing and Research</div><p class="card-desc">Claude, ChatGPT, Gemini and 20+ tested.</p><a href="#" class="btn-card">View Tools</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&auto=format&fit=crop" alt="Mkt"><div class="card-body"><div class="card-tag">Marketing</div><div class="card-title-lg">Best Marketing Tools That Scale</div><p class="card-desc">Email, SEO, analytics tools for 2026.</p><a href="#" class="btn-card">View Tools</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&auto=format&fit=crop" alt="Auto"><div class="card-body"><div class="card-tag">Automation</div><div class="card-title-lg">Best Automation Tools for Workflows</div><p class="card-desc">Zapier, Make, n8n compared.</p><a href="#" class="btn-card">View Tools</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&auto=format&fit=crop" alt="Ana"><div class="card-body"><div class="card-tag">Analytics</div><div class="card-title-lg">Best Analytics Tools for Teams</div><p class="card-desc">BI and reporting ranked by ease of use.</p><a href="#" class="btn-card">View Tools</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=400&auto=format&fit=crop" alt="Sec"><div class="card-body"><div class="card-tag">Security</div><div class="card-title-lg">Best Security Tools for Business 2026</div><p class="card-desc">VPNs, password managers reviewed.</p><a href="#" class="btn-card">View Tools</a></div></div>
+  </div>
+</section>
+<section class="topics-strip">
+  <div class="topics-header-label">Explore by</div>
+  <div class="topics-header-title">Popular Topics</div>
+  <div class="topics-pills"><a href="#" class="pill">AI Tools</a><a href="#" class="pill">CRM</a><a href="#" class="pill">Marketing</a><a href="#" class="pill">Automation</a><a href="#" class="pill">Analytics</a><a href="#" class="pill">Security</a><a href="#" class="pill">Productivity</a></div>
+</section>
+<section class="section section-alt">
+  <div class="section-label fade-up">Fresh Content</div>
+  <div class="section-title fade-up">Latest Articles</div>
+  <div class="articles-grid fade-up">
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&auto=format&fit=crop" alt="AI"><div class="article-body"><div class="card-tag">AI</div><div class="article-title">Claude vs ChatGPT vs Gemini: Best for Business 2026?</div><div class="article-meta">Sarah Mitchell - May 9</div></div></a>
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&auto=format&fit=crop" alt="CRM"><div class="article-body"><div class="card-tag">CRM</div><div class="article-title">HubSpot vs Salesforce 2026: Hands-On Comparison</div><div class="article-meta">James Okafor - May 7</div></div></a>
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&auto=format&fit=crop" alt="Auto"><div class="article-body"><div class="card-tag">Automation</div><div class="article-title">How We Automated 80 Percent of Our Tasks Using 5 Tools</div><div class="article-meta">Priya Nair - May 5</div></div></a>
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop" alt="Mkt"><div class="article-body"><div class="card-tag">Marketing</div><div class="article-title">7 Best Email Platforms That Improve Open Rates</div><div class="article-meta">Tom Whitfield - May 3</div></div></a>
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&auto=format&fit=crop" alt="Ana"><div class="article-body"><div class="card-tag">Analytics</div><div class="article-title">Looker vs Power BI vs Tableau: Which is Right for You?</div><div class="article-meta">Ana Costa - May 1</div></div></a>
+    <a href="#" class="article-card"><img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=400&auto=format&fit=crop" alt="Sec"><div class="article-body"><div class="card-tag">Security</div><div class="article-title">Best Password Managers for Small Business 2026</div><div class="article-meta">David Park - Apr 29</div></div></a>
+  </div>
+</section>mobile.html
+<section class="newsletter">
+  <div class="newsletter-eyebrow">Upgrade Your Inbox</div>
+  <div class="newsletter-title">Get Silicon Trendz Insider</div>
+  <p class="newsletter-sub">AI breakthroughs, CRM deep dives, expert picks weekly.</p>
+  <div class="nl-form-row">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+  <div class="newsletter-note">No spam. Unsubscribe anytime.</div>
+</section>
+<footer>
+  <div class="footer-logo">Silicon Trendz</div>
+  <p class="footer-desc">Independent reviews of the best business software. Helping teams choose smarter since 2020.</p>
+  <div class="footer-cols">
+    <div class="footer-col"><div class="footer-col-title">Categories</div><a href="#">AI Tools</a><a href="#">CRM</a><a href="#">Marketing</a><a href="#">Automation</a></div>
+    <div class="footer-col"><div class="footer-col-title">Company</div><a href="#">About Us</a><a href="#">Our Team</a><a href="#">How We Test</a><a href="#">Advertise</a></div>
+    <div class="footer-col"><div class="footer-col-title">Resources</div><a href="#">Best Picks</a><a href="#">Comparisons</a><a href="#">Guides</a><a href="#">Newsletter</a></div>
+    <div class="footer-col"><div class="footer-col-title">Legal</div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclosure</a></div>
+  </div>
+  <div class="footer-bottom">2026 Silicon Trendz. All rights reserved.</div>
+</footer>
+<div class="sticky-cta">
+  <div class="sticky-cta-text"><strong>Find the Best Tools</strong>Independent reviews and comparisons</div>
+  <a href="#" class="sticky-cta-btn">Explore</a>
+</div>
+<script>
+  const btn = document.getElementById('hamburger');
+  const drawer = document.getElementById('navDrawer');
+  btn.addEventListener('click', () => { btn.classList.toggle('open'); drawer.classList.toggle('open'); });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { btn.classList.remove('open'); drawer.classList.remove('open'); }));
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
